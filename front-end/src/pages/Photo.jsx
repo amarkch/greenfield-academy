@@ -24,7 +24,7 @@ const SAMPLE_EVENTS = [
     _id: "1",
     title: "Morning Prayer",
     category: "Campus",
-    date: "2026-11-15",
+    date: "2026-11-20",
     imageUrl: "https://res.cloudinary.com/ds72vzw9j/image/upload/v1795976169/WhatsApp_Image_2026-11-29_at_11.45.33_PM_p74lrt.jpg",
     caption: "GFA morning prayer"
   },

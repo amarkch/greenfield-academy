@@ -189,6 +189,9 @@ const GreenfieldHeaderBar = () => {
           <Link to="/" className="ga-desktop-nav-link">
             Home
           </Link>
+          <Link to="/photo" className="ga-desktop-nav-link">
+            Photos
+          </Link>
           <Link to="/class/all" className="ga-desktop-nav-link">
             Class
           </Link>
