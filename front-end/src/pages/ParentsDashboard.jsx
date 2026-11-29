@@ -63,18 +63,18 @@ function formatClass(className = "") {
 }
 
 
-const getExistingDetails = () => {
-  try {
-    const preferredChildren = JSON.parse(
-      window.localStorage.getItem("setUpData") || "{}"
-    );
+// const getExistingDetails = () => {
+//   try {
+//     const preferredChildren = JSON.parse(
+//       window.localStorage.getItem("setUpData") || "{}"
+//     );
 
-    return Array.isArray(preferredChildren) ? preferredChildren : {};
-  } catch (error) {
-    console.error("Error reading setUpData:", error);
-    return {};
-  }
-};
+//     return Array.isArray(preferredChildren) ? preferredChildren : {};
+//   } catch (error) {
+//     console.error("Error reading setUpData:", error);
+//     return {};
+//   }
+// };
 
 
 const saveStudentToLocalStorage = (newStudent) => {
@@ -88,7 +88,7 @@ const saveStudentToLocalStorage = (newStudent) => {
 
   if (studentExists) {
     console.warn(`Student with ID "${newStudent.id}" already exists.`);
-    return { success: false, message: 'Student ID already exists in storage.' };
+    return { success: false, message: 'Student already mapped.' };
   }
 
   // 3. Append the new student to the array
@@ -112,7 +112,8 @@ export default function ParentsDashboard() {
   useEffect(() => {
     if(name && stdClass && roll && gender && id)
       saveStudentToLocalStorage({name, stdClass, roll, gender, id});
-    setStudents(JSON.parse(window.localStorage.getItem("students")));
+    const storedStudents = JSON.parse(localStorage.getItem("students") || "[]");
+    setStudents(storedStudents);
   }, []);
   // const fetchStudentsByClass = async (className) => {
   //   setSelectedClass(className);

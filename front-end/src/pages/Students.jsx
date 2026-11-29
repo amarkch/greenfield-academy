@@ -28,7 +28,7 @@ const availableClasses = [
   { label: "Class X", value: "class-x" },
 ];
 
-const getProgressValue = (done, total) => {
+const getProgressValue = (done, total, sub) => {
   if (!total || total <= 0) return 0;
   return Math.round((done / total) * 100);
 };
@@ -45,7 +45,10 @@ export default function Students() {
   const navigate = useNavigate();
   const [students, setStudents] = useState([]);
   const [subjects, setSubjects] = useState([]);
+  const [whoIs, setWhoIs] = useState(window.localStorage.getItem("teacherId"));
   const [subjectProgressCount, setSubjectProgressCount] = useState({});
+  const [parentOf, setParentOf] = useState(window.localStorage.getItem("students"));
+  const [hasStudentId, setHasStudentId] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false); // Added loading state for button
@@ -53,8 +56,9 @@ export default function Students() {
   const processSubjectProgress = (data) => {
     let d = {};
     data.forEach((x) => {
-      d[x.subject] = getProgressValue(x.doneCount, x.totalChapters);
+      d[x.subject] = getProgressValue(x.doneCount, x.totalChapters, x.subject);
     });
+    console.log(d);
     setSubjectProgressCount(d);
   };
 
@@ -88,8 +92,17 @@ export default function Students() {
       setRefreshing(false); // Stop loading indication regardless of success/failure
     }
   };
+  const getStudentsId = () => {
+    try {
+      const students = JSON.parse(parentOf || "[]");
 
+      return Array.isArray(students) && students.length > 0;
+    } catch (error) {
+      return false;
+    }
+  };
   useEffect(() => {
+    setHasStudentId(getStudentsId());
     if (!className) return;
     setLoading(true);
     Promise.all([
@@ -346,7 +359,25 @@ export default function Students() {
       </div>
     );
   };
-
+  if(!(hasStudentId || whoIs)) {
+  return (
+    <div style={{ position: "relative" }}>
+      <GreenfieldHeaderBar />
+      <div style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "100vh",
+        fontFamily: fontBody,
+        fontSize: 22,
+        fontWeight: 600,
+        color: "red"
+      }}>
+        Only Parents are allowed
+      </div>
+    </div>
+    );
+  }
   return (
     <div style={{ position: "relative", minHeight: "100vh", background: C.background || "#F9FAFB" }}>
       <GreenfieldHeaderBar />
