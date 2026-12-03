@@ -78,6 +78,7 @@ function formatClass(className = "") {
 
 
 const saveStudentToLocalStorage = (newStudent) => {
+  console.log("HERE");
   // 1. Retrieve existing students from localStorage (default to empty array if none exist)
   const existingStudents = JSON.parse(localStorage.getItem('students')) || [];
 
@@ -112,6 +113,7 @@ export default function ParentsDashboard() {
   useEffect(() => {
     if(name && stdClass && roll && gender && id)
       saveStudentToLocalStorage({name, stdClass, roll, gender, id});
+    //https://www.greenfieldttb.com/parents-dashboard/?name=Amar&stdClass=V&roll=&gender=femal
     const storedStudents = JSON.parse(localStorage.getItem("students") || "[]");
     setStudents(storedStudents);
   }, []);

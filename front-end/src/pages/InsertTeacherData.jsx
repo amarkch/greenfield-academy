@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { C, fontDisplay, fontBody } from "../theme.js";
 import GreenfieldHeaderBar from "../components/GreenfieldHeaderBar.jsx?v=1";
 const host = "https://greenfield-academy-ipqx.onrender.com";
 //const host = "http://localhost:3000";
@@ -27,6 +28,7 @@ function InsertTeacherData() {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+  const [whoIs, setWhoIs] = useState(window.localStorage.getItem("teacherId"));
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -81,7 +83,25 @@ function InsertTeacherData() {
       setLoading(false);
     }
   };
-
+  if(!whoIs) {
+  return (
+    <div style={{ position: "relative" }}>
+      <GreenfieldHeaderBar />
+      <div style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "100vh",
+        fontFamily: fontBody,
+        fontSize: 22,
+        fontWeight: 600,
+        color: "red"
+      }}>
+        Only Teachers are allowed
+      </div>
+    </div>
+    );
+  }
   return (
     <div style={{position: "relative"}}>
       <GreenfieldHeaderBar />
